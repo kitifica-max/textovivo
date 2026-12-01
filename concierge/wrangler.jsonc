@@ -41,7 +41,7 @@
     // Turnstile (captcha). Esta es la clave de PRUEBA de Cloudflare (siempre aprueba): reemplazar por la del widget real.
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGQAHk1rtQKQtxYY",
     // Documentos personales: planes que pueden subirlos (coma-separados; «*» = todas las cuentas). Hoy solo «pro» (se otorga a mano).
-    "PLANES_PERSONALES": "pro",
+    "PLANES_PERSONALES": "*",
     // Revisión automática de aportes: «off» no evalúa · «sombra» evalúa pero siempre pide revisión manual · «on» publica lo que pasa todo.
     "APROBACION_AUTO": "sombra",
     // Modelos de Workers AI (vacío = los que trae el código por defecto).

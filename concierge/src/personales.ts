@@ -4,6 +4,7 @@ export const MAX_DOCS = 10;
 export const MAX_BYTES_DOC = 7 * 1024 * 1024;
 export const MAX_BYTES_TOTAL = 40 * 1024 * 1024;
 export const MAX_PAGINAS = 1500;
+export const MAX_DOCS_DIA = 3; // subidas por cuenta cada 24 h (ponytail: cuenta lo que existe; borrar y resubir lo evade, tope real = MAX_DOCS/MAX_BYTES_TOTAL)
 
 export const esIdPersonal = (id: string) => id.startsWith(PREFIJO_PERSONAL);
 

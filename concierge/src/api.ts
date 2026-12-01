@@ -55,7 +55,7 @@ async function turnstileOk(token: unknown, req: Request) {
   const j = r?.ok ? ((await r.json().catch(() => null)) as { success?: boolean } | null) : null;
   return j?.success === true;
 }
-import { MAX_BYTES_DOC, MAX_BYTES_TOTAL, MAX_DOCS, MAX_PAGINAS, PREFIJO_PERSONAL, planHabilitado } from "./personales.ts";
+import { MAX_BYTES_DOC, MAX_BYTES_TOTAL, MAX_DOCS, MAX_DOCS_DIA, MAX_PAGINAS, PREFIJO_PERSONAL, planHabilitado } from "./personales.ts";
 const ERROR_CAPTCHA = "No pudimos verificar que sos una persona. Esperá a que termine la verificación y probá de nuevo.";
 
 /**
@@ -423,7 +423,7 @@ export async function api(req: Request, url: URL, ctx?: ExecutionContext): Promi
       "SELECT id, titulo, archivo_nombre, paginas, bytes, created_at FROM docs_personales WHERE user_id = ? ORDER BY created_at DESC", u.id);
 
     if (req.method === "GET" && ruta === "/api/documentos")
-      return json({ plan, habilitado, vence: fp?.plan_vence_at ?? null, precio: Number(env.PRICE_USD), cobro_activo: wompiConfigurado(), limites: { max_docs: MAX_DOCS, max_bytes_doc: MAX_BYTES_DOC, max_bytes_total: MAX_BYTES_TOTAL }, documentos: await lista() });
+      return json({ plan, habilitado, vence: fp?.plan_vence_at ?? null, precio: Number(env.PRICE_USD), cobro_activo: wompiConfigurado(), limites: { max_docs: MAX_DOCS, max_docs_dia: MAX_DOCS_DIA, max_bytes_doc: MAX_BYTES_DOC, max_bytes_total: MAX_BYTES_TOTAL }, documentos: await lista() });
 
     if (!habilitado) return error("Los documentos personales son una función de pago y todavía no está activa en tu cuenta.", 403);
     if (!u.email_verificado_at) return error("Confirmá tu email para subir documentos.", 403);
@@ -439,6 +439,8 @@ export async function api(req: Request, url: URL, ctx?: ExecutionContext): Promi
       if (archivo.size > MAX_BYTES_DOC) return error("El archivo pesa más de 7 MB.");
       const actuales = await lista();
       if (actuales.length >= MAX_DOCS) return error(`Ya tenés ${MAX_DOCS} documentos. Borrá alguno para subir otro.`, 429);
+      const hace24h = new Date(Date.now() - 86_400_000).toISOString();
+      if (actuales.filter((d) => d.created_at >= hace24h).length >= MAX_DOCS_DIA) return error(`Máximo ${MAX_DOCS_DIA} documentos por día. Probá mañana.`, 429);
       if (actuales.reduce((t, d) => t + d.bytes, 0) + archivo.size > MAX_BYTES_TOTAL) return error("Con este archivo pasarías el espacio total de tu cuenta. Borrá algún documento.", 429);
       const titulo = (tituloIn || archivo.name.replace(/\.[^.]+$/, "")).slice(0, 160);
       if (titulo.length < 2) return error("Ponele un título al documento.");
