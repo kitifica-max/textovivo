@@ -223,7 +223,7 @@
       </div>
 
       <section id="plan" aria-labelledby="h-plan" style="margin-bottom:40px;scroll-margin-top:90px">
-        <div class="titulo-bloque"><h2 id="h-plan">Tu plan</h2><a class="enlace nota" href="planes.html" style="display:inline-block;padding:6px 0">Comparar planes</a></div>
+        <div class="titulo-bloque"><h2 id="h-plan">Tu plan</h2></div>
         <div id="plan-card" class="tarjeta" hidden style="display:grid;gap:12px">
           <div><strong id="plan-titulo" style="font-size:1.15rem"></strong><p class="nota" id="plan-detalle" style="margin:6px 0 0;max-width:46em"></p></div>
           <div id="ts-pago"></div>
@@ -346,11 +346,9 @@ const fechaLarga = (iso) => new Date(iso).toLocaleDateString("es", { day: "numer
 function pintarPlan(d) {
   const c = $("plan-card"), b = $("plan-pagar");
   c.hidden = false; b.hidden = false;
-  if (d.habilitado && d.vence) { $("plan-titulo").textContent = "Plan Pro activo hasta el " + fechaLarga(d.vence) + "."; $("plan-detalle").textContent = "Tus documentos privados están activos. Renovar suma 30 días a lo que te queda; no hay cobro automático."; b.textContent = "Renovar +30 días · " + usd(d.precio); }
-  else if (d.habilitado) { $("plan-titulo").textContent = "Plan Pro activo."; $("plan-detalle").textContent = "Sin fecha de vencimiento."; b.hidden = true; }
-  else if (d.cobro_activo) { $("plan-titulo").textContent = "Plan Gratis"; $("plan-detalle").textContent = "Tenés toda la biblioteca sin costo. Con Pro sumás tus propios documentos, solo para vos: " + usd(d.precio) + " por 30 días, pago único, sin renovación automática."; b.textContent = "Activar Pro · " + usd(d.precio); }
-  else { $("plan-titulo").textContent = "Plan Gratis"; $("plan-detalle").textContent = "Tenés toda la biblioteca sin costo. El plan Pro (tus propios documentos) todavía no está abierto a todas las cuentas."; b.hidden = true; }
-  b.disabled = !d.cobro_activo;
+  b.hidden = true; // todo es gratis: sin botón de pago
+  if (d.habilitado && d.vence) { $("plan-titulo").textContent = "Plan Pro activo hasta el " + fechaLarga(d.vence) + "."; $("plan-detalle").textContent = "Ya no hace falta renovarlo: tus documentos privados son gratis."; }
+  else { $("plan-titulo").textContent = "Plan Gratis"; $("plan-detalle").textContent = "Toda la biblioteca y tus propios documentos, sin costo. Hasta " + d.limites.max_docs + " documentos y " + d.limites.max_docs_dia + " subidas por día."; }
 }
 // La verificación de Turnstile se hace acá, no en la página de pago: así esa página no carga scripts de terceros.
 let tsPago = null;

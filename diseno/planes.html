@@ -9,12 +9,12 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#f3f0e8">
 <title>Planes — Textifika</title>
-<meta name="description" content="Textifika es gratis para consultar toda la biblioteca desde tu IA. El plan Pro (US$4.99 por 30 días, pago único) suma tus propios documentos, solo para vos.">
+<meta name="description" content="Textifika es gratis: consulta toda la biblioteca desde tu IA y sube tus propios documentos, solo para vos. Sin tarjeta ni suscripción.">
 <link rel="canonical" href="https://textifika.kitifica.com/planes">
 <meta property="og:site_name" content="Textifika">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Planes — Textifika">
-<meta property="og:description" content="Textifika es gratis para consultar toda la biblioteca desde tu IA. El plan Pro (US$4.99 por 30 días, pago único) suma tus propios documentos, solo para vos.">
+<meta property="og:description" content="Textifika es gratis: consulta toda la biblioteca desde tu IA y sube tus propios documentos, solo para vos. Sin tarjeta ni suscripción.">
 <meta property="og:url" content="https://textifika.kitifica.com/planes">
 <meta property="og:image" content="https://textifika.kitifica.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
 <style>
   .planes { padding: clamp(32px, 5vw, 72px) 0 40px; --resorte: cubic-bezier(.22, 1, .36, 1); }
   .planes h1 { margin: 12px 0 18px; font-size: clamp(2.8rem, 6.6vw, 5.8rem); }
-  .tarjetas-plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(14px, 2vw, 24px); margin: clamp(28px, 4vw, 48px) 0; align-items: stretch; }
+  .tarjetas-plan { display: grid; grid-template-columns: minmax(0, 640px); gap: clamp(14px, 2vw, 24px); margin: clamp(28px, 4vw, 48px) 0; align-items: stretch; }
   .plan { min-width: 0; position: relative; display: flex; flex-direction: column; gap: 18px; padding: clamp(24px, 3.2vw, 38px); border-radius: 28px; background: var(--superficie); border: 1px solid var(--linea); }
   .plan.pro { background: var(--tinta); color: var(--crema); border-color: transparent; }
   .plan .etiqueta { align-self: flex-start; padding: 6px 12px; border-radius: 999px; font: 700 0.7rem/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; background: color-mix(in srgb, var(--tinta) 8%, transparent); }
@@ -90,125 +90,51 @@
 <main id="contenido" class="planes">
   <div class="envoltura">
     <p class="micro" data-aparece style="--i:0">Planes</p>
-    <h1 data-aparece style="--i:1">Empezás gratis.</h1>
-    <p class="bajada" data-aparece style="--i:2">Toda la biblioteca es gratis para consultarla desde tu IA. El plan Pro suma lo que no está en ningún libro: <strong>tus propios documentos</strong>, solo para vos.</p>
+    <h1 data-aparece style="--i:1">Todo es gratis.</h1>
+    <p class="bajada" data-aparece style="--i:2">Toda la biblioteca para consultarla desde tu IA, y además <strong>tus propios documentos</strong>, solo para vos. Sin tarjeta ni suscripción.</p>
 
     <div class="tarjetas-plan" data-aparece style="--i:3">
       <article class="plan" aria-labelledby="t-gratis">
-        <span class="etiqueta">Para empezar</span>
+        <span class="etiqueta">Sin costo</span>
         <h2 id="t-gratis">Gratis</h2>
         <p class="precio">US$0</p>
-        <p class="lema">30 días gratis. Sin tarjeta ni suscripción.</p>
+        <p class="lema">30 días de acceso, renovables sin costo. Sin tarjeta ni suscripción.</p>
         <ul>
           <li>Toda la biblioteca, desde Claude, Claude Code o Cursor</li>
           <li>150 consultas por acceso de 30 días</li>
           <li>Cada respuesta cita la página exacta del libro</li>
+          <li>Subí tus propios documentos (PDF, TXT o MD): hasta 10, de 7 MB cada uno y 40 MB en total, con un máximo de 3 por día</li>
+          <li>Solo vos los ves: no se publican ni se comparten</li>
+          <li>Tu IA los consulta como un libro, con la página exacta</li>
         </ul>
         <a class="boton claro" id="cta-gratis" href="entrar.html">Empezar gratis</a>
         <p class="nota-estado" id="estado-gratis" role="status"></p>
       </article>
-
-      <article class="plan pro" aria-labelledby="t-pro">
-        <span class="etiqueta">Pago único · no es suscripción</span>
-        <h2 id="t-pro">Pro</h2>
-        <p class="precio"><span id="precio-pro">US$4.99</span><small>por 30 días</small></p>
-        <p class="lema">Todo lo del plan Gratis, más tus documentos.</p>
-        <ul>
-          <li>450 consultas por acceso de 30 días: el triple que en Gratis</li>
-          <li>Al activar, tu acceso a la biblioteca se renueva 30 días y tus consultas vuelven a cero</li>
-          <li>Subí tus propios documentos (PDF, TXT o MD), de hasta 7 MB cada uno</li>
-          <li>Solo vos los ves: no se publican ni se comparten</li>
-          <li>Tu IA los consulta como un libro, con la página exacta</li>
-          <li>Conector MCP único para Claude, Claude Code y Cursor</li>
-          <li>Sin renovación automática: te avisamos por correo antes de que venza</li>
-        </ul>
-        <a class="boton" id="cta-pro" href="entrar.html?next=planes.html%23activar">Activar Pro</a>
-        <p class="nota-estado" id="estado-pro" role="status"></p>
-        <div id="ts-pago"></div>
-      </article>
     </div>
 
-    <div class="comparar">
-      <table>
-        <caption>Qué incluye cada plan</caption>
-        <thead><tr><th scope="col">&nbsp;</th><th scope="col">Gratis</th><th scope="col">Pro</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Biblioteca completa</th><td class="si">Sí</td><td class="si">Sí</td></tr>
-          <tr><th scope="row">Consultas por acceso de 30 días</th><td>150</td><td>450 (el triple)</td></tr>
-          <tr><th scope="row">Tus propios documentos</th><td class="no">No</td><td class="si">Hasta 10 (7 MB cada uno, 40 MB en total)</td></tr>
-          <tr><th scope="row">Quién ve tus documentos</th><td class="no">—</td><td class="si">Solo tu cuenta</td></tr>
-          <tr><th scope="row">Cómo se renueva</th><td>Gratis, cuando te queden 7 días o menos</td><td>Pago único de 30 días; renovar suma 30 días a lo que te queda</td></tr>
-          <tr><th scope="row">Tarjeta</th><td class="no">No hace falta</td><td>Visa o Mastercard, con verificación de tu banco</td></tr>
-          <tr><th scope="row">Costo</th><td class="si">US$0</td><td class="si" id="costo-pro">US$4.99 por 30 días</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2 class="seccion-titulo">Cómo activar Pro</h2>
+    <h2 class="seccion-titulo">Cómo empezar</h2>
     <ol class="como">
-      <li><strong>Creá tu cuenta gratis</strong><span>Con tu correo. Es lo único que necesitás para empezar.</span></li>
-      <li><strong>Activá Pro en Mi biblioteca</strong><span>Un solo pago de 30 días con tarjeta. Tu banco te pide confirmar la compra.</span></li>
+      <li><strong>Creá tu cuenta</strong><span>Con tu correo. Es lo único que necesitás.</span></li>
+      <li><strong>Conectá tu IA</strong><span>Un conector para Claude, Claude Code o Cursor.</span></li>
       <li><strong>Subí tus documentos</strong><span>Y consultalos desde tu IA, igual que cualquier libro.</span></li>
     </ol>
 
     <h2 class="seccion-titulo">Preguntas frecuentes</h2>
-    <details><summary>¿Se renueva solo?</summary><p>No. Pro es un pago único de 30 días, no una suscripción: nunca te cobramos sin que lo pidas. Antes de que venza te avisamos por correo, y si renovás antes, los 30 días se suman a lo que te queda.</p></details>
-    <details><summary>¿Qué pasa con mis documentos cuando vence?</summary><p>Siguen guardados, pero tu IA deja de consultarlos hasta que renueves. Podés borrarlos cuando quieras desde Mi biblioteca.</p></details>
+    <details><summary>¿De verdad es gratis?</summary><p>Sí. La biblioteca y tus documentos privados no tienen costo ni piden tarjeta. No hay suscripción ni cobros automáticos.</p></details>
     <details><summary>¿Quién ve mis documentos?</summary><p>Solo tu cuenta. No se publican ni se comparten con nadie. Del archivo no guardamos nada; solo su texto, para poder buscar en él.</p></details>
-    <details><summary>¿Es seguro pagar con tarjeta?</summary><p>Tu tarjeta viaja cifrada directo a Wompi y a tu banco. Textifika no la guarda ni la registra. Aceptamos Visa y Mastercard, con verificación 3D Secure.</p></details>
-    <details><summary>¿Qué pasa cuando se acaban las consultas o vence mi acceso?</summary><p>Tu IA te lo avisa. Entrá a <a class="enlace" href="mi-biblioteca.html">Mi biblioteca</a> y renová gratis cuando te queden 7 días o menos. Cada pago de Pro también reinicia tus consultas (450 con Pro, 150 en Gratis).</p></details>
-    <details><summary>¿Necesito Pro para usar la biblioteca?</summary><p>No. La biblioteca completa es gratis. Pro es solo para consultar tus propios documentos.</p></details>
+    <details><summary>¿Hay límites?</summary><p>Hasta 10 documentos de 7 MB cada uno (40 MB en total) y un máximo de 3 subidas por día. Puedes borrar los que no uses desde Mi biblioteca.</p></details>
+    <details><summary>¿Qué pasa cuando se acaban las consultas o vence mi acceso?</summary><p>Tu IA te lo avisa. Entrá a <a class="enlace" href="mi-biblioteca.html">Mi biblioteca</a> y renová gratis cuando te queden 7 días o menos.</p></details>
 
-    <p class="nota" style="margin-top:28px">¿Dudas con tu plan o con un pago? Escribinos a <a class="enlace" href="mailto:hola@kitifica.com">hola@kitifica.com</a>.</p>
+    <p class="nota" style="margin-top:28px">¿Dudas? Escribinos a <a class="enlace" href="mailto:hola@kitifica.com">hola@kitifica.com</a>.</p>
   </div>
 </main>
 <script>
-// Los datos de precio salen del Worker; si no responde, queda el texto de la página.
 (async () => {
   const $ = (id) => document.getElementById(id);
-  const usd = (n) => "US$" + Number(n).toFixed(2);
-  const fecha = (iso) => new Date(iso).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
-  const cfg = await fetch("/api/config").then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const pro = cfg && cfg.plan_pro;
-  if (pro && pro.precio) { $("precio-pro").textContent = usd(pro.precio); $("costo-pro").textContent = usd(pro.precio) + " por " + (pro.dias || 30) + " días"; }
-  const abierto = !pro || pro.cobro_activo !== false;
   const yo = await fetch("/api/yo", { credentials: "same-origin" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  if (!abierto) { const b = $("cta-pro"); b.setAttribute("aria-disabled", "true"); b.removeAttribute("href"); b.textContent = "Próximamente"; $("estado-pro").textContent = "Todavía no está abierto a todas las cuentas."; }
   if (!yo) return;
   $("cta-gratis").textContent = "Ir a Mi biblioteca"; $("cta-gratis").href = "mi-biblioteca.html";
   $("estado-gratis").textContent = "Ya tenés tu acceso gratis.";
-  const p = await fetch("/api/plan", { credentials: "same-origin" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  if (p && p.plan && p.plan !== "gratis") {
-    $("estado-pro").textContent = p.vence ? "Tu plan Pro está activo hasta el " + fecha(p.vence) + "." : "Tu plan Pro está activo.";
-    if (abierto && p.vence) $("cta-pro").textContent = "Renovar +30 días";
-  }
-
-  // Con sesión y cobro abierto, el botón inicia el pago y lleva directo a la pasarela.
-  if (!abierto) return;
-  const btn = $("cta-pro"), estado = $("estado-pro");
-  if (!yo.usuario.verificado) { estado.innerHTML = 'Confirmá tu email para poder pagar. Pedí otro correo en <a class="enlace" href="mi-biblioteca.html">Mi biblioteca</a>.'; }
-  let ts = null, ocupado = false;
-  const esperar = async (ms) => { const hasta = Date.now() + ms; while (Date.now() < hasta) { const t = ts && ts.token(); if (t) return t; await new Promise((r) => setTimeout(r, 300)); } return ""; };
-  async function pagar() {
-    if (ocupado) return; ocupado = true;
-    const texto = btn.textContent; btn.textContent = "Verificando…"; btn.setAttribute("aria-disabled", "true"); estado.textContent = "";
-    const volver = (m) => { ocupado = false; btn.textContent = texto; btn.removeAttribute("aria-disabled"); estado.textContent = m; };
-    if (!yo.usuario.verificado) return volver("Confirmá tu email antes de pagar.");
-    if (!ts) ts = tvTurnstile("ts-pago", { appearance: "interaction-only" });
-    await ts.listo;
-    const token = await esperar(10000);
-    if (!token) return volver("No pudimos completar la verificación. Recargá la página e intentá de nuevo.");
-    const r = await fetch("/api/pago/iniciar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ turnstile: token }), credentials: "same-origin" }).catch(() => null);
-    const j = r ? await r.json().catch(() => ({})) : {};
-    ts.reset();
-    if (r && r.ok && j.pago) { try { sessionStorage.setItem("tv_pago", JSON.stringify(j)); } catch {} location.href = "/pago/"; return; }
-    volver(j.error || "No se pudo iniciar el pago. Probá de nuevo.");
-  }
-  btn.removeAttribute("href"); btn.setAttribute("role", "button"); btn.tabIndex = 0;
-  btn.addEventListener("click", (e) => { e.preventDefault(); pagar(); });
-  btn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pagar(); } });
-  // Si venía de iniciar sesión desde este botón, sigue solo hasta la pasarela.
-  if (location.hash === "#activar") { history.replaceState(null, "", location.pathname); if (yo.usuario.verificado) pagar(); }
 })();
 </script>
 
