@@ -28,10 +28,8 @@
   "vars": {
     // URL pública de la página de venta (para los mensajes de "venció, renová").
     "PUBLIC_URL": "https://textovivo.kitifica.workers.dev",
-    // Enlace de pago de Wompi creado a mano en el panel (vacío = botón deshabilitado).
-    "WOMPI_LINK_URL": "",
     // Video demo antes/después de 30 s (vacío = no se muestra).
-    // "1" = acceso gratis con solo el email (sin pago); vacío = flujo de Wompi.
+    // "1" = acceso gratis con solo el email (sin pago).
     "ACCESO_GRATIS": "1",
     // Correo (Resend): remitente en el dominio verificado y sitio público para armar los enlaces.
     "CORREO_REMITENTE": "Textifika <textifika@kitifica.com>",
@@ -40,26 +38,14 @@
     "ORIGENES_PERMITIDOS": "https://textifika.kitifica.com,https://textifika.netlify.app",
     // Turnstile (captcha). Esta es la clave de PRUEBA de Cloudflare (siempre aprueba): reemplazar por la del widget real.
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGQAHk1rtQKQtxYY",
-    // Documentos personales: planes que pueden subirlos (coma-separados; «*» = todas las cuentas). Hoy solo «pro» (se otorga a mano).
+    // Documentos personales: planes que pueden subirlos (coma-separados; «*» = todas las cuentas). Hoy «*»: todas, con tope de 3 subidas por día.
     "PLANES_PERSONALES": "*",
     // Revisión automática de aportes: «off» no evalúa · «sombra» evalúa pero siempre pide revisión manual · «on» publica lo que pasa todo.
     "APROBACION_AUTO": "sombra",
     // Modelos de Workers AI (vacío = los que trae el código por defecto).
     "MODELO_REVISION": "",
     "MODELO_SEGURIDAD": "",
-    // Cobro con Wompi: «pruebas» acepta pagos de desarrollo (negocio «en desarrollo» en el panel); «produccion» solo pagos reales.
-    "WOMPI_MODO": "produccion",
-    // La API 3DS de Wompi exige estos datos del titular; el formulario solo pide nombre, email y tarjeta, así que se completan con estos.
-    "WOMPI_CIUDAD": "San Salvador",
-    "WOMPI_DIRECCION": "San Salvador",
-    "WOMPI_PAIS": "SV",
-    "WOMPI_REGION": "SV-SS",
-    "WOMPI_CODIGO_POSTAL": "1101",
-    "WOMPI_TELEFONO": "70000000",
-    "WOMPI_API_URL": "https://api.wompi.sv",
-    "WOMPI_ID_URL": "https://id.wompi.sv",
     "VIDEO_URL": "",
-    "PRICE_USD": "4.99",
     "RENTAL_DAYS": "30",
     "CALLS_PER_TOKEN": "150"
   }

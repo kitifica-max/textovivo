@@ -30,7 +30,6 @@ Tomé el criterio de Apple:
 | `index.html` | Portada: titular enorme y Textifika explicado en 10 pósters |
 | `biblioteca.html` | Tienda: un póster por libro, filtros con control segmentado |
 | `texto.html` | Ficha de *El arte de la guerra*: 8 frameworks y 8 checklists como pósters, con páginas reales |
-| `pagar.html` | Pago con tarjeta + 3DS (Wompi) |
 | `entrar.html` | Login sin contraseñas: Google o enlace por email |
 | `mi-biblioteca.html` | Panel del lector: conector, préstamo, conexiones |
 | `guia.html` | Guía de conexión: Claude, Claude Code y Cursor |
